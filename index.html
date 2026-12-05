@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131c">
+  <title>Guitar Note Trainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Guitar Note Trainer home">
+        <span class="brand-icon">♫</span>
+        <span>GUITAR<span class="brand-light"> TRAINER</span></span>
+      </a>
+      <span class="top-label">FRETBOARD PRACTICE</span>
+    </header>
+
+    <section id="setupScreen" class="panel setup-panel">
+      <div class="eyebrow">YOUR DAILY PRACTICE</div>
+      <h1>Train your <span>ear & fingers.</span></h1>
+      <p class="intro">
+        Choose the strings you want to practise. Random notes will appear at your selected interval.
+      </p>
+
+      <div class="section-heading">
+        <h2>1. Choose your strings</h2>
+        <button id="selectAllBtn" class="text-button" type="button">Select all</button>
+      </div>
+
+      <div class="string-grid" id="stringGrid">
+        <button class="string-card selected" data-string="E4" type="button">
+          <span class="string-number">01</span>
+          <strong>E4</strong>
+          <span class="string-desc">High E · 1st string</span>
+          <span class="check">✓</span>
+        </button>
+
+        <button class="string-card" data-string="B3" type="button">
+          <span class="string-number">02</span>
+          <strong>B3</strong>
+          <span class="string-desc">2nd string</span>
+          <span class="check">✓</span>
+        </button>
+
+        <button class="string-card" data-string="G3" type="button">
+          <span class="string-number">03</span>
+          <strong>G3</strong>
+          <span class="string-desc">3rd string</span>
+          <span class="check">✓</span>
+        </button>
+
+        <button class="string-card" data-string="D3" type="button">
+          <span class="string-number">04</span>
+          <strong>D3</strong>
+          <span class="string-desc">4th string</span>
+          <span class="check">✓</span>
+        </button>
+
+        <button class="string-card" data-string="A2" type="button">
+          <span class="string-number">05</span>
+          <strong>A2</strong>
+          <span class="string-desc">5th string</span>
+          <span class="check">✓</span>
+        </button>
+
+        <button class="string-card" data-string="E2" type="button">
+          <span class="string-number">06</span>
+          <strong>E2</strong>
+          <span class="string-desc">Low E · 6th string</span>
+          <span class="check">✓</span>
+        </button>
+      </div>
+
+      <div class="section-heading range-heading">
+        <h2>2. Fret range</h2>
+        <span class="range-value">0 – 12</span>
+      </div>
+
+      <div class="range-note">Open string through the 12th fret</div>
+
+      <div class="settings-row time-setting">
+        <div>
+          <strong>Time per note</strong>
+          <span>Choose how long each note stays on screen</span>
+        </div>
+
+        <div class="time-picker">
+          <input
+            id="timeInput"
+            type="number"
+            min="1"
+            max="20"
+            step="1"
+            value="6"
+            aria-label="Seconds per note"
+          >
+          <span>sec</span>
+        </div>
+      </div>
+
+      <p id="timeError" class="error" role="alert"></p>
+
+      <div class="settings-row">
+        <div>
+          <strong>Repeat protection</strong>
+          <span>Same note stays out for the next</span>
+        </div>
+        <div class="setting-pill">8 turns</div>
+      </div>
+
+      <div class="settings-row">
+        <div>
+          <strong>Enharmonic notes</strong>
+          <span>Sharps and flats are separate prompts</span>
+        </div>
+        <div class="setting-pill">G♯ ≠ A♭*</div>
+      </div>
+
+      <p class="fine-print">
+        *They are the same sounding pitch and fret, but appear as separate note names in practice.
+      </p>
+
+      <button id="startBtn" class="primary-btn" type="button">
+        Start practice <span>→</span>
+      </button>
+
+      <p id="setupError" class="error" role="alert"></p>
+    </section>
+
+    <section id="practiceScreen" class="practice-screen hidden">
+      <div class="practice-head">
+        <button id="backBtn" class="back-button" type="button">← Setup</button>
+        <div class="live-indicator">
+          <span></span> PRACTICE SESSION
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-topline">
+          <span id="turnLabel">TURN 01</span>
+        </div>
+
+        <div class="prompt-caption">PLAY THIS NOTE</div>
+
+        <div id="noteDisplay" class="note-display" aria-live="polite">
+          E4 – F
+        </div>
+
+        <div class="timer-wrap">
+          <div class="timer-track">
+            <div id="timerBar" class="timer-bar"></div>
+          </div>
+
+          <div class="timer-bottom">
+            <span>TIME LEFT</span>
+            <strong><span id="secondsLeft">6.0</span>s</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>NOTES SHOWN</span>
+          <strong id="notesCount">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>STRINGS</span>
+          <strong id="stringsCount">1</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>COOLDOWN</span>
+          <strong>8 turns</strong>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <button id="pauseBtn" class="secondary-btn" type="button">
+          Ⅱ Pause
+        </button>
+
+        <button id="nextBtn" class="secondary-btn" type="button">
+          Skip note ↗
+        </button>
+
+        <button
+          id="restartBtn"
+          class="restart-btn"
+          type="button"
+          aria-label="Restart session"
+        >
+          ↻
+        </button>
+      </div>
+
+      <p id="pauseMessage" class="pause-message hidden">
+        Paused — take your time.
+      </p>
+
+      <p class="practice-tip">
+        Play the note on your guitar before the next prompt appears.
+      </p>
+    </section>
+
+    <footer>
+      MADE FOR YOUR DAILY GUITAR PRACTICE
+      <span>•</span>
+      0–12 FRET TRAINING
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
